@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rhelmot.io/schema/decchart/pub.json",
+  "title": "DecChart Paper",
+  "description": "A single publication and its contributions",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "(dblp|doi):.+^$",
+      "$anchor": "pubid"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "contributions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "nodes": {
+            "type": "array",
+            "items": {
+              "$ref": "graph.json#graphid"
+            }
+          },
+          "edges": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "src": {
+                  "$ref": "graph.json#graphid"
+                },
+                "dst": {
+                  "$ref": "graph.json#graphid"
+                }
+              },
+              "required": ["src", "dst"]
+            }
+          },
+          "description": {
+            "type": "string"
+          },
+          "xrefs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "$ref": "#pubid"
+                },
+                "description": {
+                  "type": "string"
+                }
+              },
+              "required": ["id", "description"]
+            }
+          }
+        },
+        "required": ["description"],
+        "oneOf": [
+          {
+            "required": ["nodes"]
+          },
+          {
+            "required": ["edges"]
+          }
+        ]
+      }
+    }
+  },
+  "required": ["id", "title", "contributions"]
+}

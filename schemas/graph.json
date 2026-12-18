@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rhelmot.io/schema/decchart/graph.json",
+  "description": "The state of binary analysis research",
+  "type": "object",
+  "foo": [],
+  "properties": {
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$anchor": "graphid",
+            "type": "string",
+            "pattern": "^(have|topic|value):.+$"
+          },
+          "label": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        },
+        "required": ["id", "label", "description"]
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "src": {
+            "$ref": "#graphid"
+          },
+          "dst": {
+            "$ref": "#graphid"
+          },
+          "description": {
+            "type": "string"
+          },
+          "caveat": {
+            "type": "string"
+          }
+        },
+        "required": ["src", "dst"]
+      }
+    }
+  },
+  "required": ["nodes"]
+}

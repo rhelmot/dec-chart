@@ -1,0 +1,8 @@
+$schema: ../schemas/pub.json
+id: "dblp:conf/ndss/Shoshitaishvili15"
+title: "Firmalice - Automatic Detection of Authentication Bypass Vulnerabilities in Binary Firmware"
+contributions:
+- description: "Formalizes the notion of a security policy for which counterexamples can be found via symbolic execution. Here, the symbolic execution engine is expected to be able to evaluate whether various (un)desired program states are reached or reachable."
+  nodes:
+  - topic:symexec
+  - value:queries
