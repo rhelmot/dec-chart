@@ -1,1 +1,75 @@
+svg {
+  width: 100%;
+  height: 100%;
+}
+body {
+  margin: 0;
+  background-color: #111111;
+  color: white;
+  overflow: hidden;
+}
+a {
+  color: white;
+  text-decoration: none;
+}
+#graph {
+  width: 100%;
+  height: 100%;
+}
 
+#sidebar {
+  position: absolute;
+  height: 100%;
+  width: 1000px;
+  top: 0px;
+  right: 0px;
+  background-color: black;
+  padding: 0 15px;
+  overflow: scroll;
+  transition-property: left right;
+  transition-duration: 200ms;
+  border-left: 2px solid #448;
+}
+
+#sidebar.hidden {
+  right: -1050px;
+}
+
+@media(max-width: 1050px) {
+  #sidebar {
+    width: 90%;
+    left: 10%;
+    right: unset;
+  }
+  
+  #sidebar.hidden {
+    left: 100%;
+  }
+}
+
+.highlighted * {
+  stroke: #ffff00 !important;
+}
+.node:hover *, .flowchart-link:hover * {
+  stroke: #ff5000 !important;
+}
+.node:hover {
+  cursor: pointer;
+}
+#sidebar-showhide {
+  position: fixed;
+  right: 10px;
+  top: 10px;
+}
+#showhide-show {
+  display: none;
+}
+#showhide-hide {
+  display: inline;
+}
+.hidden #showhide-show {
+  display: inline;
+}
+.hidden #showhide-hide {
+  display: none;
+}

@@ -1,14 +1,30 @@
 <html>
     <head>
         <link href="static/style.css" rel="stylesheet" />
+        <script src='https://unpkg.com/panzoom@9.4.4/dist/panzoom.min.js'></script>
         <script src="static/script.js"></script>
     </head>
     <body>
-        <section id="sec-graph">
-            <svg>PLACEHOLDER</svg>
-        </section>
-        <section id="sec-pubs">
-            <article>PLACEHOLDER</article>
+        <section id="graph"></section>
+        <section id="sidebar">
+            <button id="sidebar-showhide">
+                <span id="showhide-show">&lt;</span>
+                <span id="showhide-hide">&gt;</span>
+            </button>
+            <section id="intro">
+                <hgroup>
+                    <h1>Decompilation &amp; Binary Analysis Chart</h1>
+                    <p>A process-artifact view of the field</p>
+                </hgroup>
+                <p>
+                    This page is a visualization of a particular view into the discipline of binary analysis: the view that more there is a tension between more abstracted artifacts, which are useful because they are "complete", and more concrete artifacts, which are useful because they are "sound". Represented on this chart are artifacts (rectangles), processes (diamonds), and values (rounded rectangles). At the top of the chart are the ground-truth concrete artifacts, and at the bottom of the chart are values, or desirable outcomes. To connect the top to the bottom in more and more interesting ways, we must traverse downwards.
+                </p>
+                <p>
+                    Click on a node to focus its content in this sidebar. Node descriptions will reference various publications, which can be clicked to focus an overview of their contributions, which will reference other nodes and other publications.
+                </p>
+            </section>
+            <section id="nodes"></section>
+            <section id="pubs"></section>
         </section>
     </body>
 </html>

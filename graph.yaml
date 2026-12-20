@@ -1,246 +1,252 @@
 $schema: ./schemas/graph.json
 nodes:
-- id: have:source-code
+- id: have-source-code
   label: Source Code
   description: The original source code for a given object
-- id: have:binary
+- id: have-binary
   label: Binary Executable
   description: An executable file
-- id: have:vmem
+- id: have-vmem
   label: Virtual Memory Image
   description: Snapshot of a program as it appears in memory
-- id: have:disasm
+- id: have-disasm
   label: Machine-semantics disassembled code
   description: Code which has gone through the instruction decoding process for a given CPU ISA. May be assembler-language disassembly or a low-level intermediate representation like VEX, capstone, TCG, etc.
-- id: have:cfg
+- id: have-cfg
   label: Static Control Flow
   description: A graph with basic blocks for nodes and control transitions as edges.
-- id: have:funcs
+- id: have-funcs
   label: Function Boundaries
   description: Entry points and basic block extents for functions, often with local static control flow.
-- id: have:vars
+- id: have-vars
   label: Variable Boundaries
   description: A list of used variables. Each variable is defined by a location, a size, and a liveness range. Ideally this corresponds to the variables actually declared by the programmer in source code.
-- id: have:args
+- id: have-args
   label: Function Interface
   description: The variable locations used to pass values into and out of a function. This may be governed by a well-known calling convention defined by some ABI if the function is meant to be externally interoperable, but frequently conforms to the calling convention even if it is not (in order to localize compiler analysis).
-- id: have:ir
+- id: have-ir
   label: Principled Intermediate Representation
   description: A representation of some code with a real notion of variables instead of just dereferences, like BAP or AIL. There will probably still be some notion of dereferences, but there should be at least some attempt to identify variables that are and are not aliased. Static single-assignment form is a common choice for this.
-- id: have:cf-structure
+- id: have-cf-structure
   label: Structured Control Flow
   description: A linear stream of control flow structures (if-else branches, while loops, etc) corresponding to binary code, as you might find in source code.
-- id: have:types
+- id: have-types
   label: Source-language Data Types
   description: A mapping from variables to types in a source language.
-- id: have:dec-code
+- id: have-dec-code
   label: Source-language Decompiled Code
   description: Textual code in some high-level language derived from a binary object. This may take the form of pseudocode which is not meant to be actually compilable.
-- id: have:inputs
+- id: have-inputs
   label: Corpus of Inputs
   description: Concrete inputs that may be fed to a running instance of the program. There isn't really a well-established way to represent these in the general case, since programs can be run in an enormous number of contexts and take an enormously broad scope of inputs.
-- id: have:hl-bytecode
+- id: have-hl-bytecode
   label: High-level Language Bytecode
   description: Bytecode for a high-level virtual machine like Java, .NET, or Python. This is generally meant to be interoperable and may in some cases constitute a ground truth artifact.
 
-- id: topic:compilation
+- id: topic-compiler
   label: Compilation
   description: Transforming source code to a binary object
-- id: topic:loading
+- id: topic-loading
   label: File Format Loading
   description: Parsing an executable file and its metadata. Usually the artifact you care about out of this is the loaded virtual memory image, but it may also produce various other facts about the program, such as symbol attributes or relocations.
-- id: topic:disassembly
+- id: topic-disassembly
   label: Disassembly
   description: A very broad topic concerned with translating bytecode to structured low level code. Related topics include instruction decoding and code-data separation. Sometimes CFG recovery and function discovery is considered part of disassembly.
-- id: topic:cfg
+- id: topic-cfg
   label: Control Flow Recovery
   description: Analysis that determines which code blocks may follow each other code block. Common techniques include linear scan and recursive descent. Indirect jump targets are generally considered to be "the hard part" here, but unsatisfiable branch conditions may also cause problems.
-- id: topic:funcs
+- id: topic-funcs
   label: Function Recovery
   description: Not to be confused with function identification. Analysis that identifies function boundaries. This is a topic which often has helpful bundled metadata in the form of symbols, but not all symbol tables will be used at runtime.
-- id: topic:funcid
+- id: topic-funcid
   label: Function Identification
   description: Not to be confused with function recovery. Analysis that attempts to identify a well-known providence for a given function. This could be as broad as "strcpy from POSIX" or as narrow as "a specific function from a specific version of OpenSSL".
-- id: topic:structuring
+- id: topic-structuring
   label: Control Flow Structuring
   description: Analysis that produces structured control flow, unsurprisingly. While a fairly simple procedure in principle, control flow graphs may not admit structuring (referred to as "irreducable") depending on the impact of compiler optimizations or source-providence goto statements.
-- id: topic:variable-recovery
+- id: topic-variable-recovery
   label: Variable Recovery
   description: Analysis that identifies variable boundaries, both temporally and spacially.
-- id: topic:lifting
+- id: topic-lifting
   label: IR Lifting
   description: Analysis that transforms low-level code representations to mid-level code representations. While the term lifting can refer to any transformation which raises the level of abstraction, we use it to refer specficially to the generation of mid-level intermediate representations, since this is (by our evaluation) the most beneficial reduction of complexity.
-- id: topic:type-inference
+- id: topic-type-inference
   label: Type Inference
   description: Analysis that generates source-level variable types.
-- id: topic:variable-naming
+- id: topic-variable-naming
   label: Variable Name Inference
   description: Analysis that generates names for recovered variables. Common approaches include both mapping observed semantics to names, propagating names from named function parameters, and using machine learning to generate names from context.
-- id: topic:cca
+- id: topic-cca
   label: Calling Convention Analysis
   description: Analysis that recovers function interfaces. May include a specific matched ABI or calling convention.
-- id: topic:unpacking
+- id: topic-unpacking
   label: Unpacking
   description: A common form of obfuscation is packing, or using a program called a "packer" to transform a binary program into a new, equivalent binary program which resists static analysis. Reversing this and recovering the analyzable form of a program is called unpacking.
-- id: topic:dyn
+- id: topic-dyn
   label: Dynamic Instrumentation
   description: Running a program concretely but with additional logic added to manipulate or track internal behaviors.
-- id: topic:codegen
+- id: topic-codegen
   label: Source-level Code Generation
   description: Analysis that produces source-level decompiled code. Can be as simple as pretty-printing an AST.
-- id: topic:fuzzing
+- id: topic-fuzzing
   label: Fuzzing
   description: Randomly or semi-randomly generating new input corpus members and evaluating their behavior. Common approaches included coverage tracking, genetic mutation, and crash detection.
-- id: topic:sanitizers
+- id: topic-sanitizers
   label: Sanitizers
   description: A form of dynamic instrumentation which attempts to add additional guardrails which will preemptively alert if they detect exceptional situations at runtime. Can be added by the compiler or retrofitted onto a binary.
-- id: topic:symexec
+- id: topic-symexec
   label: Symbolic Execution
   description: Emulating a program under the data domain of symbols and symbolic ASTs instead of concrete values. Branch conditions are implemented by forking the state and adding to each the relevant predicate. Path predicates can then be fed to a constraint solver to generate an input which will drive the real program down that path. Common problems include environment modeling, path explosion, and symbolic pointer dereferences.
-- id: topic:model-checking
+- id: topic-model-checking
   label: Model Checking
   description: If you can express part or all of the program in a form accepted by a model checker along with one or more invariants for how the program ought to behave, you can ask a model checker to generate counterexamples which break these invariants. Ideally positive results from here correspond to bugs.
-- id: topic:hl-decomp
+- id: topic-hl-decomp
   label: High-level Bytecode Decompilation
   description: Generating source-language code from high level bytecode. This is broadly considered to be much easier than generating it from low level machine code. For example, Java and .NET decompilers are generally much more readily available and stable than C++ decompilers.
 
-- id: value:reversing
+- id: value-reversing
   label: Reading & Re-writing Code
   description: The "use your eyes" catch-all.
-- id: value:queries
+- id: value-queries
   label: Behavior Queries
   description: The ability to answer very-high-level queries about a program. For example, does it have some malicious behavior? Can it crash?
-- id: value:recompilation
+- id: value-recompilation
   label: Recompilation & Portability
   description: The ability to make a program run in new scenarios.
-- id: value:profit
+- id: value-profit
   label: Wanted Outcomes
   description: |
     - ???
     - Profit!
 
 edges:
-  - src: value:reversing
-    dst: value:profit
-  - src: value:queries
-    dst: value:profit
-  - src: value:recompilation
-    dst: value:profit
-  - src: value:reversing
-    dst: value:queries
-  - src: value:reversing
-    dst: value:recompilation
-  - src: have:source-code
-    dst: topic:compiler
-  - src: topic:compiler
-    dst: have:binary
+  - src: value-reversing
+    dst: value-profit
+  - src: value-queries
+    dst: value-profit
+  - src: value-recompilation
+    dst: value-profit
+  - src: value-reversing
+    dst: value-queries
+  - src: value-reversing
+    dst: value-recompilation
+  - src: have-source-code
+    dst: topic-compiler
+  - src: topic-compiler
+    dst: have-binary
     caveat: Supply Chain
-  - src: topic:compiler
-    dst: have:ir
+  - src: topic-compiler
+    dst: have-ir
     caveat: Trusting Trust
-  - src: have:binary
-    dst: topic:loading
+  - src: have-binary
+    dst: topic-loading
     caveat: Known Format
-  - src: topic:loading
-    dst: have:vmem
-  - src: have:vmem
-    dst: topic:disassembly
+  - src: topic-loading
+    dst: have-vmem
+  - src: have-vmem
+    dst: topic-disassembly
     caveat: Known Context
-  - src: topic:disasm
-    dst: have:disasm
-  - src: have:disasm
-    dst: value:reversing
-  - src: have:disasm
-    dst: topic:cfg
-  - src: topic:cfg
-    dst: have:cfg
-  - src: have:cfg
-    dst: value:reversing
-  - src: have:disasm
-    dst: topic:variable-recovery
-  - src: topic:variable-recovery
-    dst: have:vars
+  - src: topic-disassembly
+    dst: have-disasm
+  - src: have-disasm
+    dst: value-reversing
+  - src: have-disasm
+    dst: topic-cfg
+  - src: topic-cfg
+    dst: have-cfg
+  - src: have-cfg
+    dst: value-reversing
+  - src: have-disasm
+    dst: topic-variable-recovery
+  - src: topic-variable-recovery
+    dst: have-vars
     caveat: Aliasing
-  - src: have:disasm
-    dst: topic:funcs
-  - src: topic:funcs
-    dst: have:funcs
+  - src: have-disasm
+    dst: topic-funcs
+  - src: topic-funcs
+    dst: have-funcs
     caveat: ABI Hints
-  - src: have:cfg
-    dst: topic:structuring
+  - src: have-cfg
+    dst: topic-structuring
     caveat: Complete
-  - src: have:funcs
-    dst: topic:structuring
-  - src: topic:structuring
-    dst: have:cf-structure
-  - src: have:funcs
-    dst: topic:cca
-  - src: topic:cca
-    dst: have:args
-  - src: have:args
-    dst: topic:lifting
-  - src: have:vars
-    dst: topic:lifting
-  - src: have:cfg
-    dst: topic:lifting
-  - src: topic:lifting
-    dst: have:ir
-  - src: have:vars
-    dst: topic:type-inference
-  - src: topic:type-inference
-    dst: have:types
-  - src: have:disasm
-    dst: topic:symexec
-  - src: topic:symexec
-    dst: have:inputs
-  - src: have:binary
-    dst: topic:dyn
+  - src: have-funcs
+    dst: topic-funcid
+  - src: topic-funcid
+    dst: have-source-code
+  - src: have-funcs
+    dst: topic-structuring
+  - src: topic-structuring
+    dst: have-cf-structure
+  - src: have-funcs
+    dst: topic-cca
+  - src: topic-cca
+    dst: have-args
+  - src: have-args
+    dst: topic-lifting
+  - src: have-vars
+    dst: topic-lifting
+  - src: have-cfg
+    dst: topic-lifting
+  - src: topic-lifting
+    dst: have-ir
+  - src: have-vars
+    dst: topic-type-inference
+  - src: topic-type-inference
+    dst: have-types
+  - src: have-disasm
+    dst: topic-symexec
+  - src: topic-symexec
+    dst: have-inputs
+  - src: have-binary
+    dst: topic-dyn
     caveat: Target System Available
-  - src: topic:dyn
-    dst: topic:fuzzing
-  - src: topic:fuzzing
-    dst: have:inputs
-  - src: topic:dyn
-    dst: topic:sanitizers
+  - src: topic-dyn
+    dst: topic-fuzzing
+  - src: topic-fuzzing
+    dst: have-inputs
+  - src: topic-dyn
+    dst: topic-sanitizers
     caveat: ABI Hints
-  - src: have:inputs
-    dst: topic:sanitizers
-  - src: have:inputs
-    dst: value:queries
-  - src: topic:sanitizers
-    dst: value:queries
-  - src: have:inputs
-    dst: topic:cfg
+  - src: have-inputs
+    dst: topic-sanitizers
+  - src: have-inputs
+    dst: value-queries
+  - src: topic-sanitizers
+    dst: value-queries
+  - src: have-inputs
+    dst: topic-cfg
     caveat: Coverage
-  - src: topic:dyn
-    dst: topic:unpacking
+  - src: topic-dyn
+    dst: topic-unpacking
     caveat: OEP
-  - src: have:binary
-    dst: topic:unpacking
+  - src: have-binary
+    dst: topic-unpacking
     caveat: Known Packer
-  - src: topic:unpacking
-    dst: have:vmem
-  - src: have:ir
-    dst: topic:codegen
-  - src: have:cf-structure
-    dst: topic:codegen
-  - src: have:types
-    dst: topic:codegen
-  - src: topic:codegen
-    dst: have:dec-code
-  - src: have:dec-code
-    dst: value:reversing
-  - src: topic:loading
-    dst: have:hl-bytecode
+  - src: topic-unpacking
+    dst: have-vmem
+  - src: have-ir
+    dst: topic-codegen
+  - src: have-cf-structure
+    dst: topic-codegen
+  - src: have-types
+    dst: topic-codegen
+  - src: topic-variable-naming
+    dst: topic-codegen
+  - src: topic-codegen
+    dst: have-dec-code
+  - src: have-dec-code
+    dst: value-reversing
+  - src: topic-loading
+    dst: have-hl-bytecode
     caveat: Relevant
-  - src: have:hl-bytecode
-    dst: topic:hl-decomp
-  - src: topic:hl-decomp
-    dst: have:ir
+  - src: have-hl-bytecode
+    dst: topic-hl-decomp
+  - src: topic-hl-decomp
+    dst: have-ir
     caveat: Native Harness
-  - src: have:ir
-    dst: topic:model-checking
-  - src: topic:model-checking
-    dst: value:queries
-  - src: have:ir
-    dst: value:recompilation
+  - src: have-ir
+    dst: topic-model-checking
+  - src: topic-model-checking
+    dst: value-queries
+  - src: have-ir
+    dst: value-recompilation

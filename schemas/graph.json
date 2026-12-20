@@ -13,7 +13,7 @@
           "id": {
             "$anchor": "graphid",
             "type": "string",
-            "pattern": "^(have|topic|value):.+$"
+            "pattern": "^(have|topic|value)-.+$"
           },
           "label": {
             "type": "string"
