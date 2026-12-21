@@ -184,7 +184,15 @@ def main():
             caveat_txt = "" if caveat is None else f"|{caveat}|"
             fp.write(f"{edge['src']} -->{caveat_txt} {edge['dst']}\n")
 
-    p = subprocess.run(["mmdc", "-c", SRC_DIR / "mm-config.json", "-b", "#111111", "-i", BUILD_DIR / "big_graph.mm", "-I", "big-graph", "-o", BUILD_DIR / "big_graph.svg"])
+    with open(BUILD_DIR / "big_graph.svg", "wb") as fp:
+        p = subprocess.run([
+            "npx", "mermaid", "render",
+            BUILD_DIR / "big_graph.mm",
+            "--format", "svg",
+            "-c", SRC_DIR / "mm-config.json",
+            "-b", "#111111",
+            "-I", "big-graph"
+        ] + sys.argv[1:], stdout=fp)
     if p.returncode != 0:
         sys.exit(p.returncode)
 

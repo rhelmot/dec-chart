@@ -1,10 +1,9 @@
 {
+    "deterministic": true,
     "layout": "elk",
     "look": "neo",
     "theme": "neo-dark",
     "themeVariables": {
-        "fontSize": "30px",
-        "fontWeight": "bold",
         "radius": 12,
         "strokeWidth": 5,
         "gradientStart": "#551188",
