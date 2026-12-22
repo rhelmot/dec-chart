@@ -235,7 +235,7 @@ def main() -> None:
         "-i", BUILD_DIR / "big_graph.mm",
         "-o", BUILD_DIR / "big_graph.svg",
         "-c", SRC_DIR / "mm-config.json",
-        "-b", "#111111",
+        "-b", "transparent",
         "-I", "big-graph"
     ] + sys.argv[1:])
     if p.returncode != 0:

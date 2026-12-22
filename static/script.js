@@ -29,6 +29,9 @@ document.addEventListener("DOMContentLoaded", () => {
     } catch {
       return;
     }
+    if (id === "") {
+      return;
+    }
     const article = document.getElementById(id);
     if (!article?.matches("#nodes > article, #pubs > article")) {
       return;
