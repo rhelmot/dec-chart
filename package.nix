@@ -1,10 +1,10 @@
 {
-    fetchurl,
-    nix-gitignore,
-    stdenvNoCC,
-    python3,
-    mermaid-cli,
-    jsonschema,
+  fetchurl,
+  nix-gitignore,
+  stdenvNoCC,
+  python3,
+  mermaid-cli,
+  jsonschema,
 }:
 let
   panzoom = fetchurl {
@@ -12,6 +12,9 @@ let
     hash = "sha256-Ll0BSkYrt8eixUnbm+CTjK0eZxUeSQNgJ9/Ql8rytZs=";
   };
   src = nix-gitignore.gitignoreSource ["*.nix\n"] ./.;
+  puppeteerConfig = builtins.toFile "puppeteer.json" (builtins.toJSON {
+    args = [ "--no-sandbox" ];
+  });
 in stdenvNoCC.mkDerivation {
     name = "decchart-site";
     inherit src;
@@ -20,6 +23,8 @@ in stdenvNoCC.mkDerivation {
         mermaid-cli
         jsonschema
     ];
+
+    makeFlags = [ "MERMAID_ARGS=--puppeteerConfigFile=${puppeteerConfig}" ];
 
     preBuild = ''
       cp ${panzoom} static/panzoom.min.js
