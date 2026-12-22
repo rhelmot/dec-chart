@@ -3,7 +3,9 @@
     "layout": "elk",
     "look": "neo",
     "theme": "neo-dark",
+    "fontFamily": "Open Sans",
     "themeVariables": {
+        "fontSize": "30px",
         "radius": 12,
         "strokeWidth": 5,
         "gradientStart": "#551188",

@@ -1,10 +1,15 @@
 {
+    fetchurl,
     nix-gitignore,
     stdenvNoCC,
     python3,
     mermaid-cli,
 }:
 let
+  panzoom = fetchurl {
+    url = "https://unpkg.com/panzoom@9.4.4/dist/panzoom.min.js";
+    hash = "sha256-Ll0BSkYrt8eixUnbm+CTjK0eZxUeSQNgJ9/Ql8rytZs=";
+  };
   src = nix-gitignore.gitignoreSource ["*.nix\n"] ./.;
 in stdenvNoCC.mkDerivation {
     name = "decchart-site";
@@ -13,6 +18,10 @@ in stdenvNoCC.mkDerivation {
         (python3.withPackages (p: with p; [ pyyaml ]))
         mermaid-cli
     ];
+
+    preBuild = ''
+      cp ${panzoom} static/panzoom.min.js
+    '';
 
     env = {
         XDG_CONFIG_HOME = "/tmp/.chromium/config";
