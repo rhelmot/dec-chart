@@ -4,6 +4,7 @@
     stdenvNoCC,
     python3,
     mermaid-cli,
+    jsonschema,
 }:
 let
   panzoom = fetchurl {
@@ -17,9 +18,11 @@ in stdenvNoCC.mkDerivation {
     nativeBuildInputs = [
         (python3.withPackages (p: with p; [ pyyaml ]))
         mermaid-cli
+        jsonschema
     ];
 
     preBuild = ''
+      make precheck
       cp ${panzoom} static/panzoom.min.js
     '';
 

@@ -1,5 +1,13 @@
 all: build/index.html
 
+.PHONY: precheck
+precheck:
+	@status=0; \
+	  jv schemas/graph.json graph.yaml || status=1; \
+	  echo; \
+	  find pubs -name '*.yaml' -exec jv schemas/pub.json {} + || status=1; \
+	  exit $$status
+
 PUB_FILES=$(shell find pubs -name '*.yaml' -o -type d)
 
 build/index.html: static/panzoom.min.js build.py template.html graph.yaml $(PUB_FILES) mm-config.json

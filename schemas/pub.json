@@ -1,6 +1,5 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://rhelmot.io/schema/decchart/pub.json",
   "title": "DecChart Paper",
   "description": "A single publication and its contributions",
   "type": "object",

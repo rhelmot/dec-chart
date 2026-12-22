@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import sys
+from collections.abc import Mapping
+from typing import Any
 from pathlib import Path
 import os
 import subprocess
@@ -27,10 +29,21 @@ NODE_TY_NAME = {
     "value": "Value",
 }
 
+class InputError(ValueError):
+    pass
+
+
+def resolve_reference[T](lookup: Mapping[str, T], ref_id: str, kind: str, location: str) -> T:
+    try:
+        return lookup[ref_id]
+    except KeyError:
+        raise InputError(f"{location} references unknown {kind} ID {ref_id!r}") from None
+
+
 def mm_escape(s: str) -> str:
     return f"\"{s.replace('"', '#quot;')}\""
 
-def render_xrefs(refs: set[tuple[str, str]], node_lookup, pub_lookup):
+def render_xrefs(refs: set[tuple[str, str]], node_lookup: Mapping[str, Any], pub_lookup: Mapping[str, Any]):
     chunks = []
     for kind, refid in sorted(refs):
         match kind:
@@ -49,7 +62,7 @@ def render_xrefs(refs: set[tuple[str, str]], node_lookup, pub_lookup):
                 raise ValueError("need node or pub, got " + kind)
     return '\n'.join(chunks)
 
-def main():
+def main() -> None:
     BUILD_DIR.mkdir(exist_ok=True)
 
     with open(SRC_DIR / "graph.yaml") as fp:
@@ -63,31 +76,44 @@ def main():
     node_lookup = {}
     for node in graph_src['nodes']:
         if node['id'] in node_lookup:
-            raise ValueError(f"Node ID {node['id']} is duplicated")
+            raise InputError(f"Node ID {node['id']} is duplicated")
         node_lookup[node['id']] = node
     pub_lookup = {}
     for pub in pubs_src:
         if pub['id'] in pub_lookup:
-            raise ValueError(f"Pub ID {pub['id']} is duplicated")
+            raise InputError(f"Pub ID {pub['id']} is duplicated")
         pub_lookup[pub['id']] = pub
 
-    for edge in graph_src['edges']:
-        node_lookup[edge['src']]['cxrefs'].add(('node', edge['dst']))
-        node_lookup[edge['dst']]['cxrefs'].add(('node', edge['src']))
+    for edge_number, edge in enumerate(graph_src['edges'], start=1):
+        location = f"graph.yaml edge {edge_number}"
+        source = resolve_reference(node_lookup, edge['src'], 'node', f"{location} source")
+        destination = resolve_reference(node_lookup, edge['dst'], 'node', f"{location} destination")
+        source['cxrefs'].add(('node', edge['dst']))
+        destination['cxrefs'].add(('node', edge['src']))
     for pub in pubs_src:
         pubid = pub['id']
-        for contrib in pub['contributions']:
+        for contrib_number, contrib in enumerate(pub['contributions'], start=1):
+            location = f"Publication {pubid!r}, contribution {contrib_number}"
+            nodes = contrib.get('nodes', [])
+            edges = contrib.get('edges', [])
+            if not nodes and not edges:
+                raise InputError(f"{location} must reference at least one node or edge")
             for xref in contrib.get('xrefs', []):
                 # pub['cxrefs'].add(('pub', xref['id']))
-                pub_lookup[xref['id']]['cxrefs'].add(('pub', pubid))
-            for node in contrib.get('nodes', []):
+                referenced_pub = resolve_reference(pub_lookup, xref['id'], 'publication', location)
+                referenced_pub['cxrefs'].add(('pub', pubid))
+            for node in nodes:
                 # pub['cxrefs'].add(('node', node))
-                node_lookup[node]['cxrefs'].add(('pub', pubid))
-            for edge in contrib.get('edges', []):
+                referenced_node = resolve_reference(node_lookup, node, 'node', location)
+                referenced_node['cxrefs'].add(('pub', pubid))
+            for edge_number, edge in enumerate(edges, start=1):
+                edge_location = f"{location}, edge {edge_number}"
+                source = resolve_reference(node_lookup, edge['src'], 'node', f"{edge_location} source")
+                destination = resolve_reference(node_lookup, edge['dst'], 'node', f"{edge_location} destination")
                 # pub['cxrefs'].add(('node', edge['src']))
-                node_lookup[edge['src']]['cxrefs'].add(('pub', pubid))
+                source['cxrefs'].add(('pub', pubid))
                 # pub['cxrefs'].add(('node', edge['dst']))
-                node_lookup[edge['dst']]['cxrefs'].add(('pub', pubid))
+                destination['cxrefs'].add(('pub', pubid))
 
     nodes_chunks = []
     for node in graph_src['nodes']:
@@ -224,4 +250,7 @@ def main():
         static.symlink_to(SRC_DIR / "static")
 
 if __name__ == '__main__':
-    main()
+    try:
+        main()
+    except InputError as error:
+        sys.exit(str(error))
