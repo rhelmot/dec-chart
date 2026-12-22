@@ -3,6 +3,14 @@
   "description": "The state of binary analysis research",
   "type": "object",
   "foo": [],
+  "$defs": {
+    "singleLineString": {
+      "type": "string",
+      "not": {
+        "pattern": "[\\r\\n]"
+      }
+    }
+  },
   "properties": {
     "nodes": {
       "type": "array",
@@ -12,10 +20,10 @@
           "id": {
             "$anchor": "graphid",
             "type": "string",
-            "pattern": "^(have|topic|value)-.+$"
+            "pattern": "^(have|topic|value)-[A-Za-z0-9_]+(-[A-Za-z0-9_]+)*$"
           },
           "label": {
-            "type": "string"
+            "$ref": "#/$defs/singleLineString"
           },
           "description": {
             "type": "string"
@@ -39,7 +47,7 @@
             "type": "string"
           },
           "caveat": {
-            "type": "string"
+            "$ref": "#/$defs/singleLineString"
           }
         },
         "required": ["src", "dst"]

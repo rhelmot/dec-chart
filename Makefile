@@ -10,7 +10,7 @@ precheck:
 
 PUB_FILES=$(shell find pubs -name '*.yaml' -o -type d)
 
-build/index.html: static/panzoom.min.js build.py template.html graph.yaml $(PUB_FILES) mm-config.json
+build/index.html: static/panzoom.min.js build.py template.html graph.yaml $(PUB_FILES) mm-config.json | precheck
 	python3 build.py $(MERMAID_ARGS)
 
 static/panzoom.min.js:

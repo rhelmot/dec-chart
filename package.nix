@@ -22,7 +22,6 @@ in stdenvNoCC.mkDerivation {
     ];
 
     preBuild = ''
-      make precheck
       cp ${panzoom} static/panzoom.min.js
     '';
 

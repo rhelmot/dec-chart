@@ -3,10 +3,12 @@ from __future__ import annotations
 
 import sys
 from collections.abc import Mapping
+from html import escape
 from typing import Any
 from pathlib import Path
 import os
 import subprocess
+from urllib.parse import quote
 import yaml
 
 SRC_DIR = Path(__file__).parent
@@ -17,6 +19,12 @@ NODE_SHAPES = {
     "topic": ("{", "}"),
     "value": ("(", ")"),
 }
+
+MERMAID_TEXT_ESCAPES = str.maketrans(
+    {char: f"#{ord(char)};" for char in '"#%|`'}
+    # span prevents escapes for latex/icons/linebreaks
+    | {char: f"<span>{char}</span>" for char in "$:\\"}
+)
 
 IDSRC_URL_BASE = {
     "dblp": "https://dblp.org/rec/",
@@ -40,10 +48,11 @@ def resolve_reference[T](lookup: Mapping[str, T], ref_id: str, kind: str, locati
         raise InputError(f"{location} references unknown {kind} ID {ref_id!r}") from None
 
 
-def mm_escape(s: str) -> str:
-    return f"\"{s.replace('"', '#quot;')}\""
+def mermaid_text(text: str) -> str:
+    return escape(text, quote=False).translate(MERMAID_TEXT_ESCAPES)
 
-def render_xrefs(refs: set[tuple[str, str]], node_lookup: Mapping[str, Any], pub_lookup: Mapping[str, Any]):
+
+def render_xrefs(refs: set[tuple[str, str]], node_lookup: Mapping[str, Any], pub_lookup: Mapping[str, Any]) -> str:
     chunks = []
     for kind, refid in sorted(refs):
         match kind:
@@ -51,11 +60,11 @@ def render_xrefs(refs: set[tuple[str, str]], node_lookup: Mapping[str, Any], pub
                 nodety = refid.split('-', 1)[0]
                 ty_txt = NODE_TY_NAME[nodety]
                 chunks.append(f"""
-                <li>{ty_txt}: <a href="#node-{refid}">{node_lookup[refid]['label']}</a></li>
+                <li>{ty_txt}: <a href="#node-{refid}">{escape(node_lookup[refid]['label'], quote=False)}</a></li>
                 """)
             case "pub":
                 chunks.append(f"""
-                <li>Publication: <a href="#pub-{refid}">{pub_lookup[refid]['title']}</a></li>
+                <li>Publication: <a href="#pub-{quote(refid)}">{escape(pub_lookup[refid]['title'], quote=False)}</a></li>
                 """)
                 pass
             case _:
@@ -75,9 +84,10 @@ def main() -> None:
             pubs_src.append(yaml.safe_load(fp) | {"cxrefs": set()})
     node_lookup = {}
     for node in graph_src['nodes']:
-        if node['id'] in node_lookup:
-            raise InputError(f"Node ID {node['id']} is duplicated")
-        node_lookup[node['id']] = node
+        node_id = node['id']
+        if node_id in node_lookup:
+            raise InputError(f"Node ID {node_id} is duplicated")
+        node_lookup[node_id] = node
     pub_lookup = {}
     for pub in pubs_src:
         if pub['id'] in pub_lookup:
@@ -120,8 +130,8 @@ def main() -> None:
         nodety = node['id'].split('-', 1)[0]
         nodes_chunks.append(f"""
             <article id="node-{node['id']}">
-                <h2>{NODE_TY_NAME[nodety]}: {node['label']}</h2>
-                <p>{node['description']}</p>
+                <h2>{NODE_TY_NAME[nodety]}: {escape(node['label'], quote=False)}</h2>
+                <p>{escape(node['description'], quote=False)}</p>
                 {f"""
                 <h3>See Also</h3>
                 <ul>
@@ -135,6 +145,7 @@ def main() -> None:
     for pub in pubs_src:
         pub_id = pub["id"]
         pub_idsrc, pub_idval = pub_id.split('-', 1)
+        pub_url = escape(IDSRC_URL_BASE[pub_idsrc] + quote(pub_idval))
         contrib_chunks = []
         for contrib in pub['contributions']:
             component_chunks = []
@@ -143,7 +154,7 @@ def main() -> None:
                 component_chunks.append(f"""
                     <li>
                         <a href="#node-{node}">
-                            {node_lookup[node]["label"]}
+                            {escape(node_lookup[node]["label"], quote=False)}
                         </a>
                     </li>
                 """)
@@ -151,22 +162,22 @@ def main() -> None:
                 component_chunks.append(f"""
                     <li>
                         <a href="#node-{edge['src']}">
-                            {node_lookup[edge['src']]["label"]}
+                            {escape(node_lookup[edge['src']]["label"], quote=False)}
                         </a>
                         <span class="arrow">--&gt;</span>
                         <a href="#node-{edge['dst']}">
-                            {node_lookup[edge['dst']]["label"]}
+                            {escape(node_lookup[edge['dst']]["label"], quote=False)}
                         </a>
                     </li>
                 """)
             for xref in contrib.get('xrefs', []):
                 xref_chunks.append(f"""
                     <li>
-                        <h5><a href="#pub-{xref['id']}">
-                            {pub_lookup[xref['id']]['title']}
+                        <h5><a href="#pub-{quote(xref['id'])}">
+                            {escape(pub_lookup[xref['id']]['title'], quote=False)}
                         </a></h5>
                         <p>
-                            {xref['description']}
+                            {escape(xref['description'], quote=False)}
                         </p>
                     </li>
                 """)
@@ -174,7 +185,7 @@ def main() -> None:
             contrib_chunks.append(f"""
                 <li data-refs="">
                     <p>
-                        {contrib["description"]}
+                        {escape(contrib["description"], quote=False)}
                     </p>
                     <h4>Relevant Components</h4>
                     <ul>
@@ -189,9 +200,9 @@ def main() -> None:
                 </li>
             """)
         pubs_chunks.append(f"""
-            <article id="pub-{pub_id}">
-                <h2><a href="{IDSRC_URL_BASE[pub_idsrc]}{pub_idval}">{pub["title"]}</a></h2>
-                {f"<p>{pub["description"]}</p>" if "description" in pub else ""}
+            <article id="pub-{escape(pub_id)}">
+                <h2><a href="{pub_url}">{escape(pub["title"], quote=False)}</a></h2>
+                {f"<p>{escape(pub['description'], quote=False)}</p>" if "description" in pub else ""}
                 <h3>Contributions</h3>
                 <ol>
                     {'\n'.join(contrib_chunks)}
@@ -211,11 +222,12 @@ def main() -> None:
             node_id = node["id"]
             node_kind = node_id.split('-', 1)[0]
             lbl_start, lbl_end = NODE_SHAPES[node_kind]
-            lbl_txt = f"<a href=#node-{node['id']}><div id=graphnode-{node['id']}>{node["label"]}</div></a>"
-            fp.write(f"{node_id}{lbl_start}{mm_escape(lbl_txt)}{lbl_end}\n")
+            label = mermaid_text(node["label"])
+            lbl_txt = f"<a href='#node-{node_id}'><div id='graphnode-{node_id}'>{label}</div></a>"
+            fp.write(f'{node_id}{lbl_start}"{lbl_txt}"{lbl_end}\n')
         for edge in graph_src["edges"]:
-            caveat = edge.get("caveat", None)
-            caveat_txt = "" if caveat is None else f"|{caveat}|"
+            caveat = edge.get("caveat")
+            caveat_txt = f'|"{mermaid_text(caveat)}"|' if caveat else ""
             fp.write(f"{edge['src']} -->{caveat_txt} {edge['dst']}\n")
 
     p = subprocess.run([
