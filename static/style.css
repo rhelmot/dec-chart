@@ -58,16 +58,5 @@ a {
   position: fixed;
   right: 10px;
   top: 10px;
-}
-#showhide-show {
-  display: none;
-}
-#showhide-hide {
-  display: inline;
-}
-.hidden #showhide-show {
-  display: inline;
-}
-.hidden #showhide-hide {
-  display: none;
+  z-index: 1;
 }

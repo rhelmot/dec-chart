@@ -1,68 +1,86 @@
-let panzoomInstance;
+document.addEventListener("DOMContentLoaded", () => {
+  const svg = document.querySelector("svg#big-graph");
+  const sidebar = document.querySelector("#sidebar");
+  const sidebarToggle = document.querySelector("#sidebar-showhide");
+  const panzoomInstance = panzoom(svg.querySelector(":scope > g"), {
+    zoomDoubleClickSpeed: 1,
+    bounds: true,
+    boundsPadding: 0.1,
+  });
 
-function clearHighlight() {
-  for (var elem of document.querySelectorAll(".highlighted")) {
-    elem.classList.remove("highlighted");
+  function setSidebarExpanded(expanded) {
+    sidebar.classList.toggle("hidden", !expanded);
+    sidebar.inert = !expanded;
+    sidebarToggle.setAttribute("aria-expanded", String(expanded));
+    sidebarToggle.textContent = expanded ? "Hide sidebar" : "Show sidebar";
   }
-}
 
-function getGraphComponent(child) {
-  let target = child;
-  while (!target.classList.contains("node") && !target.classList.contains("flowchart-link")) {
-    target = target.parentNode;
+  function clearHighlight() {
+    for (const node of svg.querySelectorAll(".highlighted")) {
+      node.classList.remove("highlighted");
+    }
   }
-  return target;
-}
 
-  document.addEventListener("DOMContentLoaded", () => {
-  panzoomInstance = panzoom(
-    document.querySelector("svg#big-graph>g"),
-    {
-      zoomDoubleClickSpeed: 1,
-      bounds: true,
-      boundsPadding: 0.1,
+  function syncFragment() {
+    clearHighlight();
+    let id;
+    try {
+      id = decodeURIComponent(window.location.hash.slice(1));
+    } catch {
+      return;
     }
-  );
-  for (var elem of document.querySelectorAll(".node, .flowchart-link")) {
-    let link = elem.querySelector('a');
-    if (link !== null) {
-      elem.dataset['href'] = link.href;
-      link.outerHTML = link.innerHTML; // yeet
+    const article = document.getElementById(id);
+    if (!article?.matches("#nodes > article, #pubs > article")) {
+      return;
     }
-    elem.addEventListener("click", (e) => {
-      var target = getGraphComponent(e.target);
-      if (target.dataset.hasOwnProperty('href')) {
-      document.querySelector("#sidebar").classList.remove("hidden");
-        window.location = target.dataset['href'];
+
+    setSidebarExpanded(true);
+    article.tabIndex = -1;
+    article.focus({ preventScroll: true });
+    sidebar.scrollTop += article.getBoundingClientRect().top - sidebar.getBoundingClientRect().top;
+
+    if (!id.startsWith("node-")) {
+      return;
+    }
+    const node = document.getElementById(`graph${id}`)?.closest(".node");
+    if (!node) {
+      return;
+    }
+    node.classList.add("highlighted");
+    requestAnimationFrame(() => {
+      if (!node.classList.contains("highlighted")) {
+        return;
+      }
+      const target = node.getBoundingClientRect();
+      const container = svg.getBoundingClientRect();
+      const dx = container.left + (container.width - sidebar.getBoundingClientRect().width) / 2
+        - (target.left + target.width / 2);
+      const dy = container.top + container.height / 2 - (target.top + target.height / 2);
+      panzoomInstance.moveBy(dx, dy, true);
+    });
+  }
+
+  for (const node of svg.querySelectorAll(".node")) {
+    const link = node.querySelector("a");
+    if (!link) {
+      continue;
+    }
+    const hash = link.hash;
+    link.outerHTML = link.innerHTML;
+    node.addEventListener("click", (event) => {
+      event.preventDefault();
+      if (window.location.hash === hash) {
+        syncFragment();
+      } else {
+        window.location.hash = hash;
       }
     });
   }
-  document.querySelector("svg").addEventListener("dblclick", (e) => {
-    clearHighlight();
-  });
-  window.addEventListener("hashchange", () => {
-    if (window.location.hash.startsWith("#node-")) {
-      clearHighlight();
-      let target = getGraphComponent(document.querySelector(window.location.hash.replace('#node-', '#graphnode-')));
-      target.classList.add("highlighted");
-      // panzoomInstance.centerOn(target);
 
-      var parent = target.ownerSVGElement;
-      if (!parent) {
-        throw new Error('target element is required to be within the scene');
-      }
-      let clientRect = target.getBoundingClientRect();
-      let cx = clientRect.left + clientRect.width / 2;
-      let cy = clientRect.top + clientRect.height / 2;
-      let sidebar = document.querySelector("#sidebar");
-      let sidebarWidth = sidebar.classList.contains("hidden") ? 0 : sidebar.getBoundingClientRect().width;
-      let container = parent.getBoundingClientRect();
-      let dx = (container.width - sidebarWidth) / 2 - cx;
-      let dy = container.height / 2 - cy;
-      panzoomInstance.moveBy(dx, dy, true);
-    }
+  svg.addEventListener("dblclick", clearHighlight);
+  sidebarToggle.addEventListener("click", () => {
+    setSidebarExpanded(sidebar.inert);
   });
-  document.querySelector("#sidebar-showhide").addEventListener("click", () => {
-    document.querySelector("#sidebar").classList.toggle("hidden");
-  });
+  window.addEventListener("hashchange", syncFragment);
+  syncFragment();
 });

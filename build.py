@@ -60,8 +60,16 @@ def main():
     for path in sorted((SRC_DIR / "pubs").glob("**/*.yaml")):
         with open(path) as fp:
             pubs_src.append(yaml.safe_load(fp) | {"cxrefs": set()})
-    node_lookup = {node['id']: node for node in graph_src['nodes']}
-    pub_lookup = {pub['id']: pub for pub in pubs_src}
+    node_lookup = {}
+    for node in graph_src['nodes']:
+        if node['id'] in node_lookup:
+            raise ValueError(f"Node ID {node['id']} is duplicated")
+        node_lookup[node['id']] = node
+    pub_lookup = {}
+    for pub in pubs_src:
+        if pub['id'] in pub_lookup:
+            raise ValueError(f"Pub ID {pub['id']} is duplicated")
+        pub_lookup[pub['id']] = pub
 
     for edge in graph_src['edges']:
         node_lookup[edge['src']]['cxrefs'].add(('node', edge['dst']))

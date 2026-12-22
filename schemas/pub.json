@@ -65,10 +65,20 @@
         "required": ["description"],
         "anyOf": [
           {
-            "required": ["nodes"]
+            "required": ["nodes"],
+            "properties": {
+              "nodes": {
+                "minItems": 1
+              }
+            }
           },
           {
-            "required": ["edges"]
+            "required": ["edges"],
+            "properties": {
+              "edges": {
+                "minItems": 1
+              }
+            }
           }
         ]
       }
