@@ -7,6 +7,12 @@ svg, body, html {
   overflow: hidden;
 }
 a {
+  color: aqua;
+}
+a:visited {
+  color:aquamarine;
+}
+svg a {
   color: white;
   text-decoration: none;
 }
