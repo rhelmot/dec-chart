@@ -30,7 +30,7 @@ svg a {
   background-color: black;
   padding: 0 15px;
   overflow: scroll;
-  transition-property: left right;
+  transition-property: left, right;
   transition-duration: 200ms;
   border-left: 2px solid #448;
 }
@@ -52,10 +52,10 @@ svg a {
 }
 
 .highlighted * {
-  stroke: #ffff00 !important;
+  stroke: var(--graph-highlight, #ffff00) !important;
 }
 .node:hover *, .flowchart-link:hover * {
-  stroke: #ff5000 !important;
+  stroke: var(--graph-hover, #ff5000) !important;
 }
 .node:hover {
   cursor: pointer;
@@ -65,4 +65,54 @@ svg a {
   right: 10px;
   top: 10px;
   z-index: 1;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --page-background: #f6f5f9;
+    --text-color: #252238;
+    --graph-edge: #605c73;
+    --graph-caveat: #fff1cd;
+  }
+
+  html, body {
+    background-color: var(--page-background);
+    color: var(--text-color);
+  }
+  #sidebar {
+    background-color: #fff;
+    border-left-color: #cdc4dc;
+  }
+  #sidebar a {
+    color: #005c77;
+  }
+  #sidebar a:visited {
+    color: #67418a;
+  }
+
+  svg#big-graph {
+    --graph-highlight: #125eb7;
+    --graph-hover: #b73c12;
+    background-color: var(--page-background) !important;
+    fill: var(--text-color);
+  }
+  svg#big-graph :is(.label, .label text, span, a) {
+    color: var(--text-color);
+    fill: var(--text-color);
+  }
+  svg#big-graph .node .label-container {
+    fill: #f3eafa;
+  }
+  svg#big-graph .flowchart-link,
+  svg#big-graph .marker,
+  svg#big-graph .marker.cross {
+    stroke: var(--graph-edge);
+  }
+  svg#big-graph .marker {
+    fill: var(--graph-edge);
+  }
+  svg#big-graph :is(.edgeLabel, .edgeLabel p, .labelBkg) {
+    background-color: var(--graph-caveat);
+  }
 }
