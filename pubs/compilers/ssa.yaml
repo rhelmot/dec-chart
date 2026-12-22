@@ -1,0 +1,11 @@
+$schema: ../../schemas/pub.json
+id: doi-10.1145/115372.115320
+title: Efficiently computing static single assignment form and the control dependence
+  graph
+contributions:
+  - description: TODO
+    nodes:
+      - have-ir
+    edges:
+      - src: have-cfg
+        dst: topic-lifting

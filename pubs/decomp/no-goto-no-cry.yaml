@@ -1,0 +1,12 @@
+$schema: ../../schemas/pub.json
+id: doi-10.1109/EuroSP63326.2025.00032
+title: 'SoK: No Goto, No Cry? The Fairy Tale of Flawless Control-Flow Structuring'
+contributions:
+  - description: TODO
+    nodes:
+      - topic-structuring
+      - have-cf-structure
+      - value-reversing
+    xrefs:
+      - id: dblp-conf/uss/BasqueBGOMBDS024
+        description: SAILR is a compiler-aware example of a source-fidelity objective.

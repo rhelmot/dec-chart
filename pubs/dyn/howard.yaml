@@ -1,0 +1,9 @@
+$schema: ../../schemas/pub.json
+id: dblp-conf/ndss/SlowinskaSB11
+title: 'Howard: A Dynamic Excavator for Reverse Engineering Data Structures'
+contributions:
+  - description: TODO
+    nodes:
+      - topic-dyn
+      - topic-variable-recovery
+      - have-types

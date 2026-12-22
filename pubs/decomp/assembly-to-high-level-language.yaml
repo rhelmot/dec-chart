@@ -1,0 +1,10 @@
+$schema: ../../schemas/pub.json
+id: doi-10.1109/ICSM.1998.738514
+title: Assembly to high-level language translation
+contributions:
+  - description: TODO
+    edges:
+      - src: topic-lifting
+        dst: have-ir
+      - src: topic-codegen
+        dst: have-dec-code

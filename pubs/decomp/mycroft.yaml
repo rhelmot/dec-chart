@@ -1,0 +1,10 @@
+$schema: ../../schemas/pub.json
+id: doi-10.1007/3-540-49099-X_14
+title: Type-Based Decompilation (or Program Reconstruction via Type Reconstruction)
+contributions:
+  - description: TODO
+    edges:
+      - src: have-vars
+        dst: topic-type-inference
+      - src: topic-type-inference
+        dst: have-types

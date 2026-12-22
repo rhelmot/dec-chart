@@ -1,0 +1,14 @@
+$schema: ../../schemas/pub.json
+id: dblp-conf/uss/BasqueBGOMBDS024
+title: 'Ahoy SAILR! There is No Need to DREAM of C: A Compiler-Aware Structuring Algorithm
+  for Binary Decompilation'
+contributions:
+  - description: TODO
+    edges:
+      - src: have-cfg
+        dst: topic-structuring
+      - src: topic-structuring
+        dst: have-cf-structure
+    xrefs:
+      - id: doi-10.14722/ndss.2015.23185
+        description: DREAM illustrates the goto-free objective that SAILR revisits.

@@ -1,0 +1,9 @@
+$schema: ../schemas/pub.json
+id: doi-10.1109/SP.2016.18
+title: 'Helping Johnny to Analyze Malware: A Usability-Optimized Decompiler and Malware
+  Analysis User Study'
+contributions:
+  - description: TODO
+    edges:
+      - src: have-dec-code
+        dst: value-reversing

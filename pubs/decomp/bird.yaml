@@ -1,0 +1,9 @@
+$schema: ../../schemas/pub.json
+id: doi-10.1007/978-3-031-38828-6_1
+title: 'BIRD: A Binary Intermediate Representation for Formally Verified Decompilation
+  of X86-64 Binaries'
+contributions:
+  - description: TODO
+    edges:
+      - src: topic-lifting
+        dst: have-ir

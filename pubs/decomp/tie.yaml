@@ -1,0 +1,13 @@
+$schema: ../../schemas/pub.json
+id: dblp-conf/ndss/LeeAB11
+title: 'TIE: Principled Reverse Engineering of Types in Binary Programs'
+contributions:
+  - description: TODO
+    edges:
+      - src: have-vars
+        dst: topic-type-inference
+      - src: topic-type-inference
+        dst: have-types
+    xrefs:
+      - id: doi-10.1007/978-3-642-22110-1_37
+        description: TIE uses BAP's instruction-level representation.

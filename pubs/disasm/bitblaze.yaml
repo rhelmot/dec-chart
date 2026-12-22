@@ -1,0 +1,9 @@
+$schema: ../../schemas/pub.json
+id: doi-10.1007/978-3-540-89862-7_1
+title: 'BitBlaze: A New Approach to Computer Security via Binary Analysis'
+contributions:
+  - description: TODO
+    nodes:
+      - have-disasm
+      - topic-dyn
+      - topic-symexec

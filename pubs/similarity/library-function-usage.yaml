@@ -1,0 +1,8 @@
+$schema: ../../schemas/pub.json
+id: doi-10.1109/tse.2021.3106572
+title: Learning to Find Usages of Library Functions in Optimized Binaries
+contributions:
+  - description: TODO
+    nodes:
+      - topic-funcid
+      - have-source-code

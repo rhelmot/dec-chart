@@ -1,0 +1,10 @@
+$schema: ../../schemas/pub.json
+id: dblp-conf/uss/KruegelRVV04
+title: Static disassembly of obfuscated binaries
+contributions:
+  - description: TODO
+    edges:
+      - src: topic-disassembly
+        dst: have-disasm
+      - src: have-disasm
+        dst: topic-cfg

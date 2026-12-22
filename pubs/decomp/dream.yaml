@@ -1,0 +1,11 @@
+$schema: ../../schemas/pub.json
+id: doi-10.14722/ndss.2015.23185
+title: 'No More Gotos: Decompilation Using Pattern-Independent Control-Flow Structuring
+  and Semantics-Preserving Transformations'
+contributions:
+  - description: TODO
+    edges:
+      - src: have-cfg
+        dst: topic-structuring
+      - src: topic-structuring
+        dst: have-cf-structure

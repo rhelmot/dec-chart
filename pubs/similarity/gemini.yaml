@@ -1,0 +1,9 @@
+$schema: ../../schemas/pub.json
+id: doi-10.48550/arXiv.1708.06525
+title: Neural Network-based Graph Embedding for Cross-Platform Binary Code Similarity
+  Detection
+contributions:
+  - description: TODO
+    edges:
+      - src: have-funcs
+        dst: topic-funcid

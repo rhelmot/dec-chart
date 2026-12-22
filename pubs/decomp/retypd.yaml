@@ -1,0 +1,10 @@
+$schema: ../../schemas/pub.json
+id: doi-10.1145/2908080.2908119
+title: Polymorphic type inference for machine code
+contributions:
+  - description: TODO
+    edges:
+      - src: have-vars
+        dst: topic-type-inference
+      - src: topic-type-inference
+        dst: have-types

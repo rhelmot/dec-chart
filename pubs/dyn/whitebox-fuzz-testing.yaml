@@ -1,0 +1,14 @@
+$schema: ../../schemas/pub.json
+id: dblp-conf/ndss/GodefroidLM08
+title: Automated Whitebox Fuzz Testing
+contributions:
+  - description: TODO
+    edges:
+      - src: topic-fuzzing
+        dst: have-inputs
+      - src: topic-symexec
+        dst: have-inputs
+    xrefs:
+      - id: doi-10.1145/1065010.1065036
+        description: DART is a predecessor in combining concrete execution with symbolic
+          test generation.

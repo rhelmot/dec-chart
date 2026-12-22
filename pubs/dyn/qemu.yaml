@@ -1,0 +1,8 @@
+$schema: ../../schemas/pub.json
+id: dblp-conf/usenix/Bellard05
+title: QEMU, a Fast and Portable Dynamic Translator
+contributions:
+  - description: TODO
+    nodes:
+      - have-disasm
+      - value-recompilation

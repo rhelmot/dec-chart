@@ -1,0 +1,10 @@
+$schema: ../../schemas/pub.json
+id: doi-10.1145/1250734.1250746
+title: 'Valgrind: a framework for heavyweight dynamic binary instrumentation'
+contributions:
+  - description: TODO
+    edges:
+      - src: have-binary
+        dst: topic-dyn
+      - src: topic-dyn
+        dst: topic-sanitizers

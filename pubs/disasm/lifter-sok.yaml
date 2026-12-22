@@ -1,0 +1,8 @@
+$schema: ../../schemas/pub.json
+id: doi-10.1109/SP46214.2022.9833799
+title: 'SoK: Demystifying Binary Lifters Through the Lens of Downstream Applications'
+contributions:
+  - description: TODO
+    edges:
+      - src: topic-lifting
+        dst: have-ir

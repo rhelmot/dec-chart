@@ -1,0 +1,9 @@
+$schema: ../../schemas/pub.json
+id: dblp-conf/ndss/Shoshitaishvili15
+title: Firmalice - Automatic Detection of Authentication Bypass Vulnerabilities in
+  Binary Firmware
+contributions:
+  - description: TODO
+    nodes:
+      - topic-symexec
+      - value-queries

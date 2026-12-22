@@ -1,0 +1,10 @@
+$schema: ../../schemas/pub.json
+id: dblp-conf/uss/BaoBWTB14
+title: 'BYTEWEIGHT: Learning to Recognize Functions in Binary Code'
+contributions:
+  - description: TODO
+    edges:
+      - src: have-disasm
+        dst: topic-funcs
+      - src: topic-funcs
+        dst: have-funcs

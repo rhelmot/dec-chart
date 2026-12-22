@@ -1,0 +1,14 @@
+$schema: ../../schemas/pub.json
+id: doi-10.1007/3-540-61053-7_55
+title: Structuring decompiled graphs
+contributions:
+  - description: TODO
+    edges:
+      - src: have-cfg
+        dst: topic-structuring
+      - src: topic-structuring
+        dst: have-cf-structure
+    xrefs:
+      - id: doi-10.1002/spe.4380250706
+        description: The dcc pipeline places this analysis between low-level recovery
+          and source generation.

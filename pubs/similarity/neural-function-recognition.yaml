@@ -1,0 +1,11 @@
+$schema: ../../schemas/pub.json
+id: dblp-conf/uss/ShinSM15
+title: Recognizing functions in binaries with neural networks
+contributions:
+  - description: TODO
+    edges:
+      - src: topic-funcs
+        dst: have-funcs
+    xrefs:
+      - id: dblp-conf/uss/BaoBWTB14
+        description: BYTEWEIGHT provides an earlier learned approach to locating functions.

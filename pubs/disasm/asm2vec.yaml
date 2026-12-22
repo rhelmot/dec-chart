@@ -1,0 +1,9 @@
+$schema: ../../schemas/pub.json
+id: doi-10.1109/SP.2019.00003
+title: 'Asm2Vec: Boosting Static Representation Robustness for Binary Clone Search
+  against Code Obfuscation and Compiler Optimization'
+contributions:
+  - description: TODO
+    edges:
+      - src: have-funcs
+        dst: topic-funcid

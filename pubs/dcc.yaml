@@ -1,0 +1,20 @@
+$schema: ../schemas/pub.json
+id: doi-10.1002/spe.4380250706
+title: Decompilation of binary programs
+contributions:
+  - description: TODO
+    edges:
+      - src: have-binary
+        dst: topic-loading
+      - src: topic-loading
+        dst: have-vmem
+      - src: topic-disassembly
+        dst: have-disasm
+  - description: TODO
+    edges:
+      - src: have-cfg
+        dst: topic-structuring
+      - src: have-vars
+        dst: topic-lifting
+      - src: topic-codegen
+        dst: have-dec-code

@@ -1,0 +1,11 @@
+$schema: ../schemas/pub.json
+id: doi-10.1145/186025.186041
+title: The undecidability of aliasing
+contributions:
+  - description: TODO
+    edges:
+      - src: topic-variable-recovery
+        dst: have-vars
+    xrefs:
+      - id: doi-10.1145/161494.161501
+        description: Landi established the original undecidability results.

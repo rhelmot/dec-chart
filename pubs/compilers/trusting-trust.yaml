@@ -1,0 +1,8 @@
+$schema: ../../schemas/pub.json
+id: doi-10.1145/358198.358210
+title: Reflections on trusting trust
+contributions:
+  - description: TODO
+    edges:
+      - src: topic-compiler
+        dst: have-binary

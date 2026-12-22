@@ -1,0 +1,12 @@
+$schema: ../../schemas/pub.json
+id: dblp-conf/uss/BosamiyaWP25
+title: 'TRex: practical type reconstruction for binary code'
+contributions:
+  - description: TODO
+    edges:
+      - src: topic-type-inference
+        dst: have-types
+    xrefs:
+      - id: doi-10.1145/2908080.2908119
+        description: Retypd is an earlier constraint-based treatment of machine-code
+          types.

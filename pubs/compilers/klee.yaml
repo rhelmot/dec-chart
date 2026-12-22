@@ -1,0 +1,9 @@
+$schema: ../../schemas/pub.json
+id: dblp-conf/osdi/CadarDE08
+title: 'KLEE: unassisted and automatic generation of high-coverage tests for complex
+  systems programs'
+contributions:
+  - description: TODO
+    edges:
+      - src: topic-symexec
+        dst: have-inputs

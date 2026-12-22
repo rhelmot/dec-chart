@@ -1,0 +1,11 @@
+$schema: ../schemas/pub.json
+id: dblp-conf/uss/ZouKWGBT24
+title: 'D-Helix: a generic decompiler testing framework using symbolic differentiation'
+contributions:
+  - description: TODO
+    nodes:
+      - topic-symexec
+      - value-recompilation
+    edges:
+      - src: topic-codegen
+        dst: have-dec-code

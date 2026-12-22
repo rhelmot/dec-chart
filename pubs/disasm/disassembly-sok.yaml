@@ -1,0 +1,10 @@
+$schema: ../../schemas/pub.json
+id: doi-10.1109/SP40001.2021.00012
+title: 'SoK: All You Ever Wanted to Know About x86/x64 Binary Disassembly But Were
+  Afraid to Ask'
+contributions:
+  - description: TODO
+    nodes:
+      - topic-disassembly
+      - topic-cfg
+      - topic-funcs

@@ -1,0 +1,12 @@
+$schema: ../../schemas/pub.json
+id: doi-10.14264/158682
+title: Static Single Assignment for Decompilation
+contributions:
+  - description: TODO
+    edges:
+      - src: have-cfg
+        dst: topic-lifting
+      - src: have-vars
+        dst: topic-lifting
+      - src: topic-lifting
+        dst: have-ir

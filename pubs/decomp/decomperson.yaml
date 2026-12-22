@@ -1,0 +1,14 @@
+$schema: ../../schemas/pub.json
+id: dblp-conf/uss/BurkPKV22
+title: 'Decomperson: How Humans Decompile and What We Can Learn From It'
+contributions:
+  - description: TODO
+    edges:
+      - src: have-disasm
+        dst: value-reversing
+      - src: have-dec-code
+        dst: value-reversing
+    xrefs:
+      - id: doi-10.14722/bar.2018.23008
+        description: Evolving Exact Decompilation uses the same byte-equivalence criteria
+          for automated search.

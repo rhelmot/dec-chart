@@ -1,0 +1,10 @@
+$schema: ../../schemas/pub.json
+id: doi-10.1109/WCRE.2002.1173063
+title: Disassembly of executable code revisited
+contributions:
+  - description: TODO
+    edges:
+      - src: topic-disassembly
+        dst: have-disasm
+      - src: have-disasm
+        dst: topic-cfg

@@ -1,0 +1,13 @@
+$schema: ../../schemas/pub.json
+id: dblp-conf/uss/PangZYM022
+title: Ground Truth for Binary Disassembly is Not Easy
+contributions:
+  - description: TODO
+    nodes:
+      - topic-compiler
+      - topic-disassembly
+      - have-disasm
+    xrefs:
+      - id: doi-10.1109/SP40001.2021.00012
+        description: The earlier systematization compares disassembly techniques whose
+          evaluations depend on ground truth.

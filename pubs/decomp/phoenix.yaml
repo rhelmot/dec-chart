@@ -1,0 +1,11 @@
+$schema: ../../schemas/pub.json
+id: dblp-conf/uss/BrumleyLSW13
+title: Native x86 decompilation using semantics-preserving structural analysis and
+  iterative control-flow structuring
+contributions:
+  - description: TODO
+    edges:
+      - src: have-cfg
+        dst: topic-structuring
+      - src: topic-structuring
+        dst: have-cf-structure

@@ -1,0 +1,8 @@
+$schema: ../../schemas/pub.json
+id: dblp-conf/nips/FuCLCTKZ19
+title: 'Coda: An End-to-End Neural Program Decompiler'
+contributions:
+  - description: TODO
+    edges:
+      - src: topic-codegen
+        dst: have-dec-code

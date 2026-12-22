@@ -1,0 +1,10 @@
+$schema: ../../schemas/pub.json
+id: doi-10.1145/48014.48021
+title: Eliminating go to's while preserving program structure
+contributions:
+  - description: TODO
+    edges:
+      - src: have-cfg
+        dst: topic-structuring
+      - src: topic-structuring
+        dst: have-cf-structure

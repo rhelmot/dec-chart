@@ -1,0 +1,10 @@
+$schema: ../../schemas/pub.json
+id: doi-10.14722/bar.2018.23008
+title: Evolving Exact Decompilation
+contributions:
+  - description: TODO
+    nodes:
+      - value-recompilation
+    edges:
+      - src: topic-codegen
+        dst: have-dec-code

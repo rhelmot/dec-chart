@@ -1,0 +1,8 @@
+$schema: ../../schemas/pub.json
+id: doi-10.1145/3643744
+title: 'R2I: A Relative Readability Metric for Decompiled Code'
+contributions:
+  - description: TODO
+    edges:
+      - src: have-dec-code
+        dst: value-reversing

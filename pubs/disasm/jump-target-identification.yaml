@@ -1,0 +1,10 @@
+$schema: ../../schemas/pub.json
+id: doi-10.1145/2968455.2968514
+title: A jump-target identification method for multi-architecture static binary translation
+contributions:
+  - description: TODO
+    edges:
+      - src: have-disasm
+        dst: topic-cfg
+      - src: topic-cfg
+        dst: have-cfg

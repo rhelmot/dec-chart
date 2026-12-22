@@ -1,0 +1,10 @@
+$schema: ../../schemas/pub.json
+id: doi-10.1145/3650212.3652144
+title: Evaluating the Effectiveness of Decompilers
+contributions:
+  - description: TODO
+    nodes:
+      - value-recompilation
+    edges:
+      - src: have-dec-code
+        dst: value-reversing

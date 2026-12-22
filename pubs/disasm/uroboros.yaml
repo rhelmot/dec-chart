@@ -1,0 +1,10 @@
+$schema: ../../schemas/pub.json
+id: dblp-conf/uss/WangWW15
+title: Reassembleable Disassembling
+contributions:
+  - description: TODO
+    nodes:
+      - value-recompilation
+    edges:
+      - src: topic-disassembly
+        dst: have-disasm

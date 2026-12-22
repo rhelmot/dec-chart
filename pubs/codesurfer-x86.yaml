@@ -1,0 +1,10 @@
+$schema: ../schemas/pub.json
+id: doi-10.1007/978-3-540-31985-6_19
+title: CodeSurfer/x86—A Platform for Analyzing x86 Executables
+contributions:
+  - description: TODO
+    edges:
+      - src: have-disasm
+        dst: topic-variable-recovery
+      - src: topic-variable-recovery
+        dst: have-vars

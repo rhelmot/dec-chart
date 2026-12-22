@@ -1,0 +1,10 @@
+$schema: ../../schemas/pub.json
+id: doi-10.1109/ASE.2019.00064
+title: 'DIRE: A Neural Approach to Decompiled Identifier Naming'
+contributions:
+  - description: TODO
+    edges:
+      - src: have-vars
+        dst: topic-variable-naming
+      - src: topic-variable-naming
+        dst: topic-codegen

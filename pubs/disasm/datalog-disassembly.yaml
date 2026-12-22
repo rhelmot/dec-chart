@@ -1,0 +1,14 @@
+$schema: ../../schemas/pub.json
+id: dblp-conf/uss/Flores-MontoyaS20
+title: Datalog Disassembly
+contributions:
+  - description: TODO
+    nodes:
+      - topic-cfg
+      - value-recompilation
+    edges:
+      - src: topic-disassembly
+        dst: have-disasm
+    xrefs:
+      - id: doi-10.14722/ndss.2017.23225
+        description: ddisasm directly superceds Ramblr.

@@ -1,0 +1,11 @@
+$schema: ../schemas/pub.json
+id: doi-10.1109/SP40001.2021.00051
+title: 'OSPREY: Recovery of Variable and Data Structure via Probabilistic Analysis
+  for Stripped Binary'
+contributions:
+  - description: TODO
+    edges:
+      - src: topic-variable-recovery
+        dst: have-vars
+      - src: topic-type-inference
+        dst: have-types

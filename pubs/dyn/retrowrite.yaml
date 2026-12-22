@@ -1,0 +1,9 @@
+$schema: ../../schemas/pub.json
+id: doi-10.1109/SP40000.2020.00009
+title: 'RetroWrite: Statically Instrumenting COTS Binaries for Fuzzing and Sanitization'
+contributions:
+  - description: TODO
+    nodes:
+      - topic-sanitizers
+      - topic-fuzzing
+      - value-recompilation

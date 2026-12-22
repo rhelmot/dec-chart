@@ -1,0 +1,14 @@
+$schema: ../../schemas/pub.json
+id: doi-10.1145/3320269.3384766
+title: A Comb for Decompiled C Code
+contributions:
+  - description: TODO
+    edges:
+      - src: have-cfg
+        dst: topic-structuring
+      - src: topic-structuring
+        dst: have-cf-structure
+    xrefs:
+      - id: doi-10.14722/ndss.2015.23185
+        description: DREAM is an earlier pattern-independent approach to goto-free
+          output.

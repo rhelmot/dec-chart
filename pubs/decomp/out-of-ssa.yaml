@@ -1,0 +1,8 @@
+$schema: ../../schemas/pub.json
+id: doi-10.1007/3-540-48294-6_13
+title: Translating Out of Static Single Assignment Form
+contributions:
+  - description: TODO
+    edges:
+      - src: have-ir
+        dst: topic-codegen

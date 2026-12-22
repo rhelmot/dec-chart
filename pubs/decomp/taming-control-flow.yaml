@@ -1,0 +1,8 @@
+$schema: ../../schemas/pub.json
+id: doi-10.1109/ICCL.1994.288377
+title: 'Taming control flow: a structured approach to eliminating goto statements'
+contributions:
+  - description: TODO
+    edges:
+      - src: topic-structuring
+        dst: have-cf-structure

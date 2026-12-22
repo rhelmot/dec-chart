@@ -1,0 +1,10 @@
+$schema: ../schemas/pub.json
+id: doi-10.1145/3243734.3243866
+title: 'Debin: Predicting Debug Information in Stripped Binaries'
+contributions:
+  - description: TODO
+    edges:
+      - src: have-vars
+        dst: topic-variable-naming
+      - src: topic-type-inference
+        dst: have-types

@@ -1,0 +1,13 @@
+$schema: ../../schemas/pub.json
+id: doi-10.14722/ndss.2017.23225
+title: 'Ramblr: Making Reassembly Great Again'
+contributions:
+  - description: TODO
+    nodes:
+      - value-recompilation
+    edges:
+      - src: topic-disassembly
+        dst: have-disasm
+    xrefs:
+      - id: dblp-conf/uss/WangWW15
+        description: Ramblr directly supercedes Uroboros.

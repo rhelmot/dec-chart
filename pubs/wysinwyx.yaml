@@ -1,0 +1,13 @@
+$schema: ../schemas/pub.json
+id: doi-10.1145/1749608.1749612
+title: 'WYSINWYX: What you see is not what you eXecute'
+contributions:
+  - description: TODO
+    edges:
+      - src: topic-variable-recovery
+        dst: have-vars
+      - src: have-vars
+        dst: topic-lifting
+    xrefs:
+      - id: doi-10.1007/978-3-540-31985-6_19
+        description: CodeSurfer/x86 applies this line of analysis to executables.

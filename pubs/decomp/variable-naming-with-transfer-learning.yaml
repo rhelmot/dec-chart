@@ -1,0 +1,13 @@
+$schema: ../../schemas/pub.json
+id: doi-10.1109/SP54263.2024.00152
+title: '"Len or index or count, anything but v1": Predicting Variable Names in Decompilation
+  Output with Transfer Learning'
+contributions:
+  - description: TODO
+    edges:
+      - src: have-vars
+        dst: topic-variable-naming
+    xrefs:
+      - id: doi-10.1109/ASE.2019.00064
+        description: DIRE is an earlier decompiled-identifier model examined in the
+          comparison.

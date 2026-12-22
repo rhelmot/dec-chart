@@ -1,0 +1,15 @@
+$schema: ../../schemas/pub.json
+id: doi-10.1145/3033019.3033028
+title: 'rev.ng: a unified binary analysis framework to recover CFGs and function boundaries'
+contributions:
+  - description: TODO
+    edges:
+      - src: have-disasm
+        dst: topic-cfg
+      - src: topic-cfg
+        dst: have-cfg
+      - src: topic-funcs
+        dst: have-funcs
+    xrefs:
+      - id: doi-10.1145/2968455.2968514
+        description: Earlier work.

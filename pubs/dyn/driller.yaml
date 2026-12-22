@@ -1,0 +1,10 @@
+$schema: ../../schemas/pub.json
+id: doi-10.14722/ndss.2016.23368
+title: 'Driller: Augmenting Fuzzing Through Selective Symbolic Execution'
+contributions:
+  - description: TODO
+    edges:
+      - src: topic-fuzzing
+        dst: have-inputs
+      - src: topic-symexec
+        dst: have-inputs

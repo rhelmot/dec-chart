@@ -1,0 +1,12 @@
+$schema: ../../schemas/pub.json
+id: doi-10.1109/SP.2016.17
+title: '(State of) The Art of War: Offensive Techniques in Binary Analysis'
+contributions:
+  - description: TODO
+    nodes:
+      - topic-loading
+      - topic-cfg
+      - topic-symexec
+    xrefs:
+      - id: dblp-conf/ndss/Shoshitaishvili15
+        description: Firmalice is the technique for which angr was initially developed.

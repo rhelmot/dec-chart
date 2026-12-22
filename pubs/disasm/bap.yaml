@@ -1,0 +1,10 @@
+$schema: ../../schemas/pub.json
+id: doi-10.1007/978-3-642-22110-1_37
+title: 'BAP: A Binary Analysis Platform'
+contributions:
+  - description: TODO
+    edges:
+      - src: topic-disassembly
+        dst: have-disasm
+      - src: have-disasm
+        dst: topic-symexec

@@ -1,0 +1,10 @@
+$schema: ../../schemas/pub.json
+id: doi-10.1007/978-3-031-64626-3_8
+title: On the Decidability of Disassembling Binaries
+contributions:
+  - description: TODO
+    edges:
+      - src: have-vmem
+        dst: topic-disassembly
+      - src: topic-disassembly
+        dst: have-disasm

@@ -1,0 +1,12 @@
+$schema: ../../schemas/pub.json
+id: doi-10.48550/arXiv.1907.02859
+title: 'GTIRB: Intermediate Representation for Binaries'
+contributions:
+  - description: TODO
+    nodes:
+      - have-binary
+      - have-cfg
+      - value-recompilation
+    xrefs:
+      - id: dblp-conf/uss/Flores-MontoyaS20
+        description: ddisasm produces GTIRB as its output.

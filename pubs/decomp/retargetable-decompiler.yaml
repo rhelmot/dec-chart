@@ -1,0 +1,11 @@
+$schema: ../../schemas/pub.json
+id: doi-10.1007/978-3-642-23141-4_8
+title: Design of a Retargetable Decompiler for a Static Platform-Independent Malware
+  Analysis
+contributions:
+  - description: TODO
+    edges:
+      - src: topic-lifting
+        dst: have-ir
+      - src: have-ir
+        dst: topic-codegen
