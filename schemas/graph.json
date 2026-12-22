@@ -47,5 +47,5 @@
       }
     }
   },
-  "required": ["nodes"]
+  "required": ["nodes", "edges"]
 }

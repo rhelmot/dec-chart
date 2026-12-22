@@ -1,6 +1,8 @@
 all: build/index.html
 
-build/index.html: static/panzoom.min.js build.py template.html graph.yaml pubs/*.yaml
+PUB_FILES=$(shell find pubs -name '*.yaml' -o -type d)
+
+build/index.html: static/panzoom.min.js build.py template.html graph.yaml $(PUB_FILES) mm-config.json
 	python3 build.py $(MERMAID_ARGS)
 
 static/panzoom.min.js:

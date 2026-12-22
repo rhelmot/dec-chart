@@ -121,7 +121,7 @@ def main():
                         </a>
                         <span class="arrow">--&gt;</span>
                         <a href="#node-{edge['dst']}">
-                            {node_lookup[edge['dst']]}
+                            {node_lookup[edge['dst']]["label"]}
                         </a>
                     </li>
                 """)

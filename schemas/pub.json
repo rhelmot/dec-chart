@@ -7,7 +7,7 @@
   "properties": {
     "id": {
       "type": "string",
-      "pattern": "(dblp|doi)-.+^$",
+      "pattern": "^(dblp|doi)-.+$",
       "$anchor": "pubid"
     },
     "title": {
@@ -63,7 +63,7 @@
           }
         },
         "required": ["description"],
-        "oneOf": [
+        "anyOf": [
           {
             "required": ["nodes"]
           },

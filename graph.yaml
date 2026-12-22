@@ -230,6 +230,8 @@ edges:
     dst: topic-codegen
   - src: have-types
     dst: topic-codegen
+  - src: have-vars
+    dst: topic-variable-naming
   - src: topic-variable-naming
     dst: topic-codegen
   - src: topic-codegen
