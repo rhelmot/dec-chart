@@ -6,6 +6,9 @@ document.addEventListener("DOMContentLoaded", () => {
     zoomDoubleClickSpeed: 1,
     bounds: true,
     boundsPadding: 0.1,
+    onTouch: (e) => {
+      return false;
+    },
   });
 
   function setSidebarExpanded(expanded) {
@@ -75,6 +78,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (window.location.hash === hash) {
         syncFragment();
       } else {
+        setSidebarExpanded(true);
         window.location.hash = hash;
       }
     });
